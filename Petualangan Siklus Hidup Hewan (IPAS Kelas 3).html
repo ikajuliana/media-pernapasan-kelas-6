@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Petualangan Siklus Hidup Hewan</title>
+<meta name="claude:search" content="Media pembelajaran interaktif IPAS untuk murid kelas 3 SD tentang siklus hidup hewan serta metamorfosis sempurna dan tidak sempurna. Berisi materi singkat, aktivitas menyusun urutan tahapan, dan kuis 10 soal dengan umpan balik. Tampilan alam minimalis hijau, biru, coklat, dan kuning.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#43a047;--gd:#2e7d32;--gl:#e8f5e9;--b:#4aa3df;--bl:#e3f2fd;--br:#8d6e63;--y:#f9c933;--yl:#fff8e1;--bg:#f4fbf4;--card:#fff;--tx:#2b3a2b;--red:#e57373;--redl:#fdecea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl:#1f3a22;--bl:#18323f;--yl:#3b3416;--bg:#142016;--card:#1d2c1f;--tx:#eaf5ea;--redl:#3d2222}}
+:root[data-theme="dark"]{--gl:#1f3a22;--bl:#18323f;--yl:#3b3416;--bg:#142016;--card:#1d2c1f;--tx:#eaf5ea;--redl:#3d2222}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito","Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--tx);font-size:18px;line-height:1.5;min-height:100vh}
+.hill{position:fixed;left:0;right:0;bottom:0;height:90px;background:linear-gradient(var(--gl),var(--gl));border-radius:60% 60% 0 0/100% 100% 0 0;z-index:0;opacity:.8}
+.cloud{position:fixed;top:60px;font-size:42px;opacity:.7;animation:drift 30s linear infinite;z-index:0}
+@keyframes drift{from{left:-80px}to{left:105%}}
+#wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:14px 14px 110px}
+#dots{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+#dots i{width:34px;height:8px;border-radius:6px;background:var(--gl);border:1px solid var(--g)}
+#dots i.on{background:var(--g)}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 6px 0 var(--gl),0 8px 18px rgba(0,0,0,.08);animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+h1{font-size:30px;margin:6px 0;color:var(--gd)}h2{font-size:24px;margin:0 0 10px;color:var(--gd)}h3{margin:8px 0;color:var(--br)}
+.big{font-size:72px;text-align:center;line-height:1.1}
+.float{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.btn{font:inherit;font-weight:800;border:0;border-radius:18px;padding:12px 22px;background:var(--g);color:#fff;box-shadow:0 5px 0 var(--gd);cursor:pointer;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
+.btn.y{background:var(--y);color:#4a3b00;box-shadow:0 5px 0 #c9a010}
+.btn.b{background:var(--b);box-shadow:0 5px 0 #2f7fb3}
+.btn.ghost{background:var(--card);color:var(--gd);border:2px solid var(--g);box-shadow:none}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+input[type=text],textarea{font:inherit;width:100%;padding:10px 14px;border:3px solid var(--b);border-radius:16px;background:var(--card);color:var(--tx)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{font:inherit;font-weight:700;padding:8px 14px;border-radius:14px;border:2px solid var(--g);background:var(--card);color:var(--gd);cursor:pointer}
+.tab.on{background:var(--g);color:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;justify-content:center;margin:12px 0}
+.step{flex:1 1 110px;max-width:170px;background:var(--yl);border:3px solid var(--y);border-radius:18px;padding:10px 6px;text-align:center;font-size:15px;animation:pop .5s ease both}
+.step b{display:block;color:var(--br)}.step span{font-size:44px;display:block}
+.arrow{align-self:center;font-size:26px;color:var(--b)}
+.note{background:var(--bl);border-left:6px solid var(--b);border-radius:12px;padding:10px 14px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{border:2px solid var(--gl);padding:8px;text-align:left;vertical-align:top}th{background:var(--g);color:#fff}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;margin:9px 0;padding:12px 16px;border-radius:16px;border:3px solid var(--bl);background:var(--card);color:var(--tx);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--b)}
+.opt.ok{background:var(--gl);border-color:var(--g)}.opt.no{background:var(--redl);border-color:var(--red);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{border-radius:16px;padding:12px 16px;margin-top:12px;animation:pop .4s ease}
+.fb.ok{background:var(--gl);border:3px solid var(--g)}.fb.no{background:var(--yl);border:3px solid var(--y)}
+.bar{height:12px;border-radius:8px;background:var(--gl);margin:8px 0 14px;overflow:hidden}.bar div{height:100%;background:var(--b);transition:width .4s}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m{font:inherit;font-weight:700;padding:10px;border-radius:14px;border:3px solid var(--bl);background:var(--card);color:var(--tx);cursor:pointer;margin:6px 0;width:100%}
+.m.sel{border-color:var(--y);background:var(--yl)}.m.done{border-color:var(--g);background:var(--gl)}.m.bad{animation:shake .4s;border-color:var(--red)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:100px;margin:10px 0}
+.slot{width:104px;min-height:96px;border:3px dashed var(--b);border-radius:16px;text-align:center;padding:6px;font-size:14px;font-weight:700}
+.slot span{font-size:40px;display:block}
+.cards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cardbtn{font:inherit;font-weight:700;background:var(--yl);border:3px solid var(--y);border-radius:16px;padding:8px 10px;width:104px;cursor:pointer;color:var(--tx);font-size:14px}
+.cardbtn span{font-size:40px;display:block}.cardbtn.bad{animation:shake .4s;border-color:var(--red)}
+.stars{font-size:46px;text-align:center}.stars span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+.chk{display:block;margin:8px 0;padding:10px 14px;background:var(--gl);border-radius:14px;cursor:pointer}
+.chk input{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+@media (max-width:480px){.cols{grid-template-columns:1fr}h1{font-size:25px}.arrow{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="cloud">☁️</div><div class="cloud" style="top:130px;animation-duration:45px;animation-delay:-12s;font-size:30px">☁️</div>
+<div class="hill"></div>
+<div id="wrap"><div id="dots"></div><div id="app"></div></div>
+<script>
+var A=document.getElementById("app"),D=document.getElementById("dots");
+var S={i:0,name:"",score:0,q:0,tab:0,act:"kupu"};
+var TOT=6;
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function go(n){S.i=n;render();window.scrollTo(0,0)}
+function dots(){D.innerHTML="";for(var k=0;k<TOT;k++){D.innerHTML+='<i class="'+(k<=S.i?"on":"")+'"></i>'}}
+function nav(back,next,label){return '<div class="nav">'+(back!==null?'<button class="btn ghost" onclick="go('+back+')">⬅️ Kembali</button>':'<span></span>')+(next!==null?'<button class="btn" onclick="go('+next+')">'+(label||"Lanjut ➡️")+'</button>':'')+'</div>'}
+function flow(arr){var h='<div class="flow">';arr.forEach(function(s,k){if(k)h+='<div class="arrow">➡️</div>';h+='<div class="step" style="animation-delay:'+(k*.15)+'s"><span>'+s[0]+'</span><b>'+s[1]+'</b>'+s[2]+'</div>'});return h+'</div>'}
+
+var AN={
+kupu:{n:"Kupu-kupu",s:[["🥚","Telur"],["🐛","Ulat"],["🟤","Kepompong"],["🦋","Kupu-kupu"]]},
+belalang:{n:"Belalang",s:[["🥚","Telur"],["🦗","Nimfa"],["🦗","Belalang dewasa"]]},
+ayam:{n:"Ayam",s:[["🥚","Telur"],["🐣","Anak ayam"],["🐔","Ayam dewasa"]]},
+katak:{n:"Katak",s:[["🥚","Telur"],["🐟","Kecebong"],["🐸","Katak"]]}
+};
+
+var Q=[
+{t:"mc",q:"Urutan siklus hidup ayam yang benar adalah ...",o:["Telur → anak ayam → ayam dewasa","Anak ayam → telur → ayam dewasa","Ayam dewasa → telur → anak ayam"],a:0,e:"Ayam berawal dari telur. Telur menetas menjadi anak ayam, lalu tumbuh menjadi ayam dewasa."},
+{t:"mc",q:"Hewan yang mengalami metamorfosis sempurna adalah ...",o:["Belalang","Kupu-kupu","Jangkrik"],a:1,e:"Kupu-kupu punya tahap ulat dan kepompong, jadi metamorfosisnya sempurna. Belalang dan jangkrik tidak punya kepompong."},
+{t:"mc",q:"Setelah menetas dari telur, kupu-kupu menjadi ...",o:["Kepompong","Nimfa","Ulat"],a:2,e:"Telur kupu-kupu menetas menjadi ulat. Ulat makan banyak daun, lalu berubah menjadi kepompong."},
+{t:"mc",q:"Tahap kepompong hanya ada pada metamorfosis ...",o:["Sempurna","Tidak sempurna","Semua hewan"],a:0,e:"Kepompong hanya ada pada metamorfosis sempurna. Ingat: sempurna punya 4 tahap."},
+{t:"mc",q:"Anak belalang yang bentuknya mirip belalang dewasa tetapi kecil disebut ...",o:["Ulat","Kecebong","Nimfa"],a:2,e:"Anak belalang disebut nimfa. Bentuknya sudah mirip induknya, tetapi belum punya sayap yang sempurna."},
+{t:"mc",q:"Metamorfosis tidak sempurna memiliki berapa tahap?",o:["2 tahap","3 tahap","4 tahap"],a:1,e:"Metamorfosis tidak sempurna ada 3 tahap: telur, nimfa, dewasa."},
+{t:"mc",q:"Kecebong akan tumbuh menjadi ...",o:["Ikan","Katak","Ulat"],a:1,e:"Kecebong hidup di air, lalu kakinya tumbuh dan ekornya menghilang. Akhirnya ia menjadi katak."},
+{t:"mc",q:"Apa beda utama metamorfosis sempurna dan tidak sempurna?",o:["Anak hewan sempurna sangat berbeda dengan induknya","Hewan sempurna tidak bertelur","Hewan tidak sempurna punya kepompong"],a:0,e:"Pada metamorfosis sempurna, bentuk anaknya (misalnya ulat) sangat berbeda dengan dewasanya. Pada tidak sempurna, anaknya mirip dewasa."},
+{t:"mt",q:"Cocokkan hewan dengan nama anaknya!",p:[["Kupu-kupu","Ulat"],["Belalang","Nimfa"],["Katak","Kecebong"]],e:"Kupu-kupu → ulat, belalang → nimfa, katak → kecebong. Anak-anak hewan ini punya nama khusus."},
+{t:"mt",q:"Cocokkan tahap dengan cirinya!",p:[["Telur","Tahap pertama kehidupan"],["Ulat","Makan banyak daun"],["Kepompong","Diam dan berubah di dalam"]],e:"Telur adalah awal, ulat banyak makan agar tumbuh, kepompong diam sambil berubah menjadi kupu-kupu."}
+];
+var PUJI=["Hebat sekali! 🌟","Pintar! Jawabanmu benar! 👏","Keren! Kamu hebat! 🎉","Luar biasa! Pertahankan ya! 🌈"];
+var SEM=["Tidak apa-apa, belajar itu proses. 💪","Ayo semangat, kamu pasti bisa! 🌱","Salah itu wajar. Yuk belajar dari sini! 😊"];
+
+function render(){dots();([s1,s2,s3,s4,s5,s6][S.i])()}
+
+function s1(){A.innerHTML='<div class="card" style="text-align:center"><div class="big"><span class="float">🦋</span><span class="float" style="animation-delay:.4s">🌿</span><span class="float" style="animation-delay:.8s">🐸</span></div><h1>Petualangan Siklus Hidup Hewan</h1><p>Media Belajar Interaktif IPAS<br><b>Kelas 3 · Fase B</b></p><h3>Materi: Siklus Hidup dan Metamorfosis</h3><p>Siapa namamu, teman hebat?</p><input type="text" id="nm" maxlength="30" placeholder="Tulis namamu di sini" value="'+esc(S.name).replace(/"/g,"&quot;")+'"><div class="nav" style="justify-content:center"><button class="btn y" onclick="S.name=document.getElementById(\'nm\').value.trim();go(1)">Mulai Petualangan 🚀</button></div></div>'}
+
+function s2(){A.innerHTML='<div class="card"><h2>🎯 Tujuan Belajar</h2><p>Halo'+(S.name?", <b>"+esc(S.name)+"</b>":"")+'! Setelah belajar, kamu bisa:</p><div class="step" style="max-width:none;text-align:left;margin:8px 0">🐔 <b style="display:inline">1.</b> Menjelaskan tahapan siklus hidup berbagai hewan dengan urut dan benar.</div><div class="step" style="max-width:none;text-align:left;margin:8px 0">🦋 <b style="display:inline">2.</b> Membedakan metamorfosis sempurna dan tidak sempurna.</div><div class="step" style="max-width:none;text-align:left;margin:8px 0">🐛 <b style="display:inline">3.</b> Menjelaskan tahapan metamorfosis sempurna dan tidak sempurna.</div>'+nav(0,2)+'</div>'}
+
+function s3(){
+var T=["Siklus Hidup","Metamorfosis Sempurna","Tidak Sempurna","Bedanya"],h='<div class="card"><h2>📖 Materi Singkat</h2><div class="tabs">';
+T.forEach(function(t,k){h+='<button class="tab '+(S.tab==k?"on":"")+'" onclick="S.tab='+k+';s3()">'+t+'</button>'});h+='</div>';
+if(S.tab==0){h+='<p><b>Siklus hidup</b> adalah tahap-tahap kehidupan hewan, dari lahir sampai dewasa dan berkembang biak.</p><h3>🐔 Ayam</h3>'+flow([["🥚","Telur",""],["🐣","Anak ayam",""],["🐔","Ayam dewasa",""]])+'<h3>🐱 Kucing</h3>'+flow([["🤰","Dilahirkan",""],["🐱","Anak kucing",""],["🐈","Kucing dewasa",""]])+'<div class="note">Ada hewan yang <b>bertelur</b> (ayam, katak) dan ada yang <b>melahirkan</b> (kucing, sapi).</div>'}
+if(S.tab==1){h+='<p><b>Metamorfosis</b> adalah perubahan bentuk tubuh hewan selama tumbuh. Pada metamorfosis <b>sempurna</b>, ada <b>4 tahap</b> dan bentuk anaknya sangat berbeda dengan dewasanya.</p><h3>🦋 Kupu-kupu</h3>'+flow([["🥚","Telur","Menempel di daun"],["🐛","Ulat","Makan banyak daun"],["🟤","Kepompong","Diam dan berubah"],["🦋","Kupu-kupu","Punya sayap indah"]])+'<div class="note">Hewan lain: katak, lalat, nyamuk, dan kumbang.</div>'}
+if(S.tab==2){h+='<p>Pada metamorfosis <b>tidak sempurna</b>, ada <b>3 tahap</b> dan <b>tidak ada kepompong</b>. Anaknya (nimfa) mirip hewan dewasa, tetapi lebih kecil.</p><h3>🦗 Belalang</h3>'+flow([["🥚","Telur","Diletakkan di tanah"],["🦗","Nimfa","Mirip dewasa, kecil"],["🦗","Dewasa","Sayap tumbuh lengkap"]])+'<div class="note">Hewan lain: jangkrik, kecoak, capung, dan rayap.</div>'}
+if(S.tab==3){h+='<table><tr><th></th><th>🦋 Sempurna</th><th>🦗 Tidak sempurna</th></tr><tr><td>Jumlah tahap</td><td>4 tahap</td><td>3 tahap</td></tr><tr><td>Tahap</td><td>Telur, ulat/larva, kepompong, dewasa</td><td>Telur, nimfa, dewasa</td></tr><tr><td>Kepompong</td><td>Ada ✅</td><td>Tidak ada ❌</td></tr><tr><td>Bentuk anak</td><td>Sangat berbeda dari dewasa</td><td>Mirip dewasa</td></tr><tr><td>Contoh</td><td>Kupu-kupu, katak, nyamuk</td><td>Belalang, jangkrik, kecoak</td></tr></table>'}
+A.innerHTML=h+nav(1,3)+'</div>'}
+
+var ord,pos;
+function s4(){
+var a=AN[S.act],h='<div class="card"><h2>🎮 Ayo Susun Urutannya!</h2><div class="tabs">';
+for(var k in AN)h+='<button class="tab '+(S.act==k?"on":"")+'" onclick="S.act=\''+k+'\';s4()">'+AN[k].n+'</button>';
+h+='</div><p>Ketuk kartu tahap <b>'+a.n+'</b> sesuai urutan, dari yang <b>pertama</b>.</p><div class="slots" id="sl">';
+a.s.forEach(function(x,k){h+='<div class="slot" id="sl'+k+'">'+(k+1)+'</div>'});
+h+='</div><div class="cards" id="cd"></div><div id="afb"></div>'+nav(2,4,"Ke Kuis 📝")+'</div>';
+A.innerHTML=h;pos=0;
+ord=a.s.map(function(x,k){return k});
+for(var i=ord.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=ord[i];ord[i]=ord[j];ord[j]=t}
+if(ord.join()==a.s.map(function(x,k){return k}).join())ord.reverse();
+var c=document.getElementById("cd");
+ord.forEach(function(idx){var b=document.createElement("button");b.className="cardbtn";b.innerHTML="<span>"+a.s[idx][0]+"</span>"+a.s[idx][1];b.onclick=function(){pick(b,idx)};c.appendChild(b)})}
+function pick(b,idx){
+var a=AN[S.act];
+if(idx===pos){var s=document.getElementById("sl"+pos);s.innerHTML="<span>"+a.s[idx][0]+"</span>"+a.s[idx][1];s.style.borderStyle="solid";s.style.borderColor="var(--g)";b.style.visibility="hidden";b.disabled=true;pos++;
+if(pos==a.s.length)document.getElementById("afb").innerHTML='<div class="fb ok">🎉 <b>Hebat!</b> Urutan siklus hidup '+a.n+' sudah benar. '+(S.act=="kupu"||S.act=="katak"?"Ini metamorfosis <b>sempurna</b>.":S.act=="belalang"?"Ini metamorfosis <b>tidak sempurna</b>.":"Ayam tumbuh tanpa metamorfosis.")+'</div>'}
+else{b.classList.add("bad");setTimeout(function(){b.classList.remove("bad")},450);document.getElementById("afb").innerHTML='<div class="fb no">Hampir! Coba pikirkan: tahap apa yang datang lebih dulu? 💪</div>'}}
+
+var mm;
+function s5(){
+if(S.q>=Q.length){go(5);return}
+var q=Q[S.q],h='<div class="card"><h2>📝 Kuis · Soal '+(S.q+1)+' dari '+Q.length+'</h2><div class="bar"><div style="width:'+(S.q/Q.length*100)+'%"></div></div><p><b>'+q.q+'</b></p>';
+if(q.t=="mc"){q.o.forEach(function(o,k){h+='<button class="opt" onclick="ans('+k+')">'+o+'</button>'});h+='<div id="fb"></div></div>';A.innerHTML=h}
+else{mm={sel:null,done:0,bad:0};var r=q.p.map(function(x,k){return k}).sort(function(){return Math.random()-.5});
+h+='<div class="cols"><div>';q.p.forEach(function(x,k){h+='<button class="m" id="L'+k+'" onclick="ml('+k+')">'+x[0]+'</button>'});h+='</div><div>';
+r.forEach(function(k){h+='<button class="m" id="R'+k+'" onclick="mr('+k+')">'+q.p[k][1]+'</button>'});h+='</div></div><div id="fb"></div></div>';A.innerHTML=h}}
+function nextBtn(){return '<div class="nav" style="justify-content:flex-end"><button class="btn y" onclick="S.q++;s5()">'+(S.q==Q.length-1?"Lihat Hasil 🏆":"Soal Berikutnya ➡️")+'</button></div>'}
+function fbox(ok,q){var m=ok?PUJI[Math.floor(Math.random()*PUJI.length)]:SEM[Math.floor(Math.random()*SEM.length)];
+document.getElementById("fb").innerHTML='<div class="fb '+(ok?"ok":"no")+'"><b>'+m+'</b><br>'+(ok?"":"Penjelasan: ")+q.e+'</div>'+nextBtn()}
+function ans(k){var q=Q[S.q],b=document.querySelectorAll(".opt");b.forEach(function(x,j){x.disabled=true;if(j==q.a)x.classList.add("ok")});
+var ok=k==q.a;if(!ok)b[k].classList.add("no");else S.score++;fbox(ok,q)}
+function ml(k){if(document.getElementById("L"+k).classList.contains("done"))return;document.querySelectorAll("[id^=L]").forEach(function(x){x.classList.remove("sel")});mm.sel=k;document.getElementById("L"+k).classList.add("sel")}
+function mr(k){var q=Q[S.q];if(mm.sel===null||document.getElementById("R"+k).classList.contains("done"))return;
+var L=document.getElementById("L"+mm.sel),R=document.getElementById("R"+k);
+if(mm.sel===k){L.className="m done";R.className="m done";mm.sel=null;mm.done++;if(mm.done==q.p.length){if(mm.bad==0)S.score++;fbox(mm.bad==0,q)}}
+else{mm.bad++;R.classList.add("bad");setTimeout(function(){R.classList.remove("bad")},450)}}
+
+function s6(){
+var n=S.score,st=n>=9?3:n>=6?2:1,stars="";for(var k=0;k<3;k++)stars+='<span style="animation-delay:'+(k*.3)+'s">'+(k<st?"⭐":"☆")+'</span>';
+var msg=n>=9?"Luar biasa! Kamu ahli metamorfosis!":n>=6?"Bagus sekali! Sedikit lagi sempurna.":"Kamu sudah berusaha keras! Yuk belajar lagi supaya makin hebat.";
+A.innerHTML='<div class="card"><h2>🏆 Hasil dan Refleksi</h2><div class="stars">'+stars+'</div><p style="text-align:center;font-size:22px"><b>'+(S.name?esc(S.name)+", n":"N")+'ilaimu: '+n+' dari '+Q.length+' benar</b></p><p style="text-align:center">'+msg+' 🌿</p><h3>🌱 Refleksi Diri</h3><p>Centang yang sudah kamu bisa:</p><label class="chk"><input type="checkbox"> Aku bisa menyebutkan tahapan siklus hidup hewan.</label><label class="chk"><input type="checkbox"> Aku bisa membedakan metamorfosis sempurna dan tidak sempurna.</label><label class="chk"><input type="checkbox"> Aku bisa menyebutkan tahapan kupu-kupu dan belalang.</label><p>Hal paling seru yang aku pelajari hari ini:</p><textarea rows="3" placeholder="Tulis di sini..."></textarea><div class="note">💡 Tips: Kalau masih bingung, ulangi bagian Materi dan Aktivitas ya!</div><div class="nav"><button class="btn b" onclick="go(2)">📖 Buka Materi</button><button class="btn y" onclick="S.q=0;S.score=0;go(4)">🔄 Ulangi Kuis</button></div></div>'}
+
+render();
+</script>
+</body>
+</html>
